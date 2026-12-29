@@ -18,6 +18,10 @@ repositories:
     remote: https://github.com/followingseas/pilot
   - id: tiller
     remote: https://github.com/followingseas/tiller
+  - id: rigging
+    remote: https://github.com/followingseas/rigging
+  - id: daymark
+    remote: https://github.com/followingseas/daymark
 
 values:
   merge:
