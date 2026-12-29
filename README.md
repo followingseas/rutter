@@ -9,9 +9,9 @@
 | 구역 | 내용 |
 |------|------|
 | `rutter.yaml` | 패키지 manifest — 이름·버전·scope·values·adapters 선언 |
-| `docs/conventions/` | 항로 규칙 — 커밋 메시지, 브랜치 전략(GitHub Flow), 코드 리뷰, 커뮤니케이션 언어 등 조직 공통 규약. **Pilot이 각 저장소에 합성해 내려보내는 대상** |
+| `docs/conventions/` | 항로 규칙 — 문서 작성, 저장소 위생 등 조직 공통 규약. **Pilot이 각 저장소에 합성해 내려보내는 대상** |
 | `docs/maps/` | 연안 지도 — 프로젝트 맵, 저장소 인덱스 등 조직을 조망하는 참조 문서. 개별 저장소 작업에 필요한 규약이 아니므로 **합성 대상이 아니며, 이 저장소에서 직접 읽는다** |
-| `policies/` | 기계 검증 가능한 정책(PolicySet) — rule id·level·statement·rationale·checks |
+| `policies/` | 기계 검증 가능한 정책(PolicySet) — 문서, 브랜치 이름, 커밋 메시지 언어. rule id·level·statement·rationale·checks |
 | `defaults.yaml` | 패키지 기본 values — 프로젝트별 values가 덮어쓴다 |
 | `CLAUDE.md` | AI 승무원의 진입점 — AI 에이전트가 조직 저장소에서 작업할 때 따라야 할 지침의 시작점 |
 
@@ -34,6 +34,7 @@
 - `rutter.yaml` — Pilot이 읽는 패키지 manifest
 - `docs/maps/projects.md` — 조직 저장소 조망 지도
 - `docs/conventions/documentation.md` — 문서 작성 규약
+- `docs/conventions/shipshape.md` — 저장소 위생(repo hygiene) 규약
 - `policies/core.yaml` · `policies/git.yaml` — 기계 검증 가능한 조직 정책(PolicySet)
 
 ## Pilot으로 사용하기
@@ -44,7 +45,7 @@
 pilot connect https://github.com/followingseas/rutter --id followingseas
 cd <어느 프로젝트든>
 pilot context                    # 적용 규약 확인
-pilot init                       # 선언 파일 생성·연결 후 적용(apply)
+pilot init --source https://github.com/followingseas/rutter   # 선언 파일 생성·연결 후 적용(apply)
 pilot apply                      # 재적용 — lock·revision 기록
 pilot diff                       # dry-run 렌더
 ```
